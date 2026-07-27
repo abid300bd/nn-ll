@@ -1,0 +1,223 @@
+<!DOCTYPE html>  <html lang="en">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  
+<title>I REALLY LOVE YOU NOWRIN ❤️</title>  <style>  
+*{  
+margin:0;  
+padding:0;  
+box-sizing:border-box;  
+}  
+  
+body{  
+overflow:hidden;  
+background:#050505;  
+font-family:Arial, sans-serif;  
+display:flex;  
+justify-content:center;  
+align-items:center;  
+height:100vh;  
+}  
+  
+canvas{  
+position:fixed;  
+top:0;  
+left:0;  
+z-index:-1;  
+}  
+  
+.container{  
+text-align:center;  
+}  
+  
+#text{  
+font-size:55px;  
+font-weight:bold;  
+color:#ff4d88;  
+text-shadow:0 0 15px #ff4d88,  
+0 0 30px red;  
+min-height:80px;  
+}  
+  
+#bangla{  
+margin-top:20px;  
+font-size:38px;  
+color:#ff99cc;  
+text-shadow:0 0 15px hotpink;  
+opacity:0;  
+transition:2s;  
+}  
+  
+.heart{  
+position:absolute;  
+color:#ff3366;  
+font-size:25px;  
+animation:fall linear infinite;  
+}  
+  
+@keyframes fall{  
+0%{  
+transform:translateY(-100px) rotate(0deg);  
+opacity:1;  
+}  
+100%{  
+transform:translateY(110vh) rotate(360deg);  
+opacity:0;  
+}  
+}  
+  
+.final{  
+animation:glow 1s infinite alternate;  
+}  
+  
+@keyframes glow{  
+from{  
+transform:scale(1);  
+}  
+to{  
+transform:scale(1.08);  
+}  
+}  
+</style>  </head>  <body>  <canvas id="canvas"></canvas>
+
+<div class="container">  
+<div id="text"></div>  
+<div id="bangla">অনেক ভালোবাসি তোমাকে ❤️</div>  
+</div>  <script>  
+  
+const messages=[  
+"I",  
+"REALLY",  
+"LOVE YOU",  
+"NOWRIN"  
+];  
+  
+let text=document.getElementById("text");  
+  
+let index=0;  
+  
+function typeMessage(){  
+  
+if(index>=messages.length){  
+  
+document.getElementById("bangla").style.opacity=1;  
+  
+text.innerHTML="I REALLY LOVE YOU<br>NOWRIN ❤️";  
+text.classList.add("final");  
+  
+return;  
+  
+}  
+  
+let msg=messages[index];  
+  
+let i=0;  
+  
+text.innerHTML="";  
+  
+let timer=setInterval(()=>{  
+  
+text.innerHTML+=msg.charAt(i);  
+  
+i++;  
+  
+if(i==msg.length){  
+  
+clearInterval(timer);  
+  
+index++;  
+  
+setTimeout(typeMessage,900);  
+  
+}  
+  
+},120);  
+  
+}  
+  
+setTimeout(typeMessage,800);  
+  
+// Falling Hearts  
+  
+function createHeart(){  
+  
+let heart=document.createElement("div");  
+  
+heart.className="heart";  
+  
+heart.innerHTML=Math.random()>0.5?"🤍":"🌸";  
+  
+heart.style.left=Math.random()*100+"vw";  
+  
+heart.style.animationDuration=3+Math.random()*4+"s";  
+  
+heart.style.fontSize=20+Math.random()*25+"px";  
+  
+document.body.appendChild(heart);  
+  
+setTimeout(()=>heart.remove(),7000);  
+  
+}  
+  
+setInterval(createHeart,180);  
+  
+// Canvas Heart Background  
+  
+const canvas=document.getElementById("canvas");  
+const ctx=canvas.getContext("2d");  
+  
+canvas.width=window.innerWidth;  
+canvas.height=window.innerHeight;  
+  
+let hearts=[];  
+  
+for(let i=0;i<80;i++){  
+  
+hearts.push({  
+  
+x:Math.random()*canvas.width,  
+  
+y:Math.random()*canvas.height,  
+  
+r:2+Math.random()*5,  
+  
+dx:-1+Math.random()*2,  
+  
+dy:-1+Math.random()*2  
+  
+});  
+  
+}  
+  
+function draw(){  
+  
+ctx.clearRect(0,0,canvas.width,canvas.height);  
+  
+for(let h of hearts){  
+  
+ctx.beginPath();  
+  
+ctx.fillStyle="rgba(255,80,120,.7)";  
+  
+ctx.arc(h.x,h.y,h.r,0,Math.PI*2);  
+  
+ctx.fill();  
+  
+h.x+=h.dx;  
+  
+h.y+=h.dy;  
+  
+if(h.x<0||h.x>canvas.width) h.dx*=-1;  
+  
+if(h.y<0||h.y>canvas.height) h.dy*=-1;  
+  
+}  
+  
+requestAnimationFrame(draw);  
+  
+}  
+  
+draw();  
+  
+</script>  </body>  
+</html>  
